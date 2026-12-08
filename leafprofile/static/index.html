@@ -19,10 +19,40 @@
   <p id="status" role="status" aria-live="polite">正在读取展馆标本库…</p>
   <div class="workbench">
     <section class="panel" aria-labelledby="drawing-title">
-      <div class="panel-heading"><h2 id="drawing-title">原始描图</h2><button id="blank">空白描图</button></div>
+      <div class="panel-heading">
+        <h2 id="drawing-title">原始描图</h2>
+        <div class="heading-actions">
+          <button id="start-vein-edit" type="button" hidden>改一笔脉线</button>
+          <button id="blank">空白描图</button>
+        </div>
+      </div>
       <div class="loadbar">
         <label>试片 <select id="sample"><option value="">选择合成试片</option></select></label>
         <label>历史 <select id="case-list"><option value="">选择观察稿</option></select></label>
+      </div>
+      <div id="revision-origin" class="revision-origin" hidden>
+        <span id="revision-origin-text"></span>
+        <button type="button" id="open-source-case">查看原案卷</button>
+      </div>
+      <div id="vein-edit-bar" class="vein-edit" hidden aria-live="polite">
+        <div class="vein-edit-head">
+          <label for="vein-pick">选择要修正的脉笔
+            <select id="vein-pick">
+              <option value="">在图上点选脉线，或在此选择…</option>
+            </select>
+          </label>
+          <span id="vein-edit-target" class="vein-target">尚未选择脉笔</span>
+        </div>
+        <p class="caption">选中一笔后，沿修正后的走向逐点点击描出新笔；未选中的脉笔、叶基、叶尖和外缘保持不变。</p>
+        <div class="tools">
+          <button type="button" id="vein-repick">重新在图上选笔</button>
+          <button type="button" id="vein-undo-point">撤销一点</button>
+          <button type="button" id="vein-redraw">重描此笔</button>
+          <button type="button" id="vein-cancel">取消改笔</button>
+          <button type="button" id="vein-submit" class="primary" disabled>提交改笔并重新判读</button>
+        </div>
+        <p id="vein-edit-count" class="caption"></p>
+        <p class="caption vein-isolation">未提交前，新笔只停留在本次编辑中：原案卷与旧判读的脉图、证据仍按原稿显示，不会把新笔当作原判依据。</p>
       </div>
       <svg id="drawing" role="img" aria-label="叶片原图和当前证据"></svg>
       <div id="tools" class="tools" aria-label="描图工具">
@@ -31,6 +61,10 @@
         <button id="undo">撤销最后一步</button>
       </div>
       <p id="draw-note" class="caption"></p>
+      <section id="revision-panel" class="revision-panel" aria-labelledby="revision-title" hidden>
+        <h3 id="revision-title">本案卷的改笔稿与改位</h3>
+        <div id="revision-list" class="revision-list"></div>
+      </section>
       <details>
         <summary>导入或复制描图 JSON</summary>
         <label for="raw">描图数据</label>

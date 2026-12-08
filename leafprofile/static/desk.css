@@ -48,6 +48,37 @@ details label { display: block; margin-top: 8px; }
 .evidence { display: grid; gap: 6px; margin-top: 10px; }
 .evidence button { text-align: left; font-size: .88rem; }
 footer { padding: 16px 0 24px; }
+.heading-actions { display: flex; align-items: center; gap: 8px; }
+#start-vein-edit { font-size: .85rem; }
+.revision-origin {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin: 0 0 10px; padding: 9px 12px; border: 1px solid #c9d8c2;
+  background: #eef4e9; border-radius: 9px; font-size: .85rem; color: var(--quiet);
+}
+.revision-origin button { white-space: nowrap; font-size: .82rem; }
+.vein-edit {
+  margin: 0 0 12px; padding: 12px 14px; border: 1px dashed #b08a4f;
+  background: #fbf5e9; border-radius: 10px;
+}
+.vein-edit-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.vein-edit-head label { display: flex; align-items: center; gap: 7px; margin: 0; }
+.vein-target { font-size: .84rem; color: #7a4d1d; font-weight: 600; }
+.vein-edit .tools { margin-top: 8px; }
+.vein-edit .caption { margin: 7px 0 0; }
+.vein-isolation { color: #8a5a2b; }
+.revision-panel { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 14px; }
+.revision-panel h3 { margin-bottom: 8px; }
+.revision-list { display: grid; gap: 8px; }
+.revision-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; background: #fff;
+}
+.revision-item-text { display: grid; gap: 2px; min-width: 0; }
+.revision-item-text strong { font-size: .88rem; }
+.revision-loc { font-size: .8rem; color: var(--quiet); }
+.revision-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.revision-actions button { font-size: .8rem; padding: .35em .55em; }
+#drawing .vein-line { cursor: pointer; }
 @media (max-width: 850px) {
   .workbench { grid-template-columns: minmax(0, 1fr); }
   .shell { width: min(650px, calc(100% - 28px)); }
